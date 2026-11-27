@@ -1,0 +1,57 @@
+{
+  "system": "lorenz",
+  "length": 2000,
+  "n_train": 32,
+  "n_val": 4,
+  "n_test": 8,
+  "iters": 20000,
+  "batch": 512,
+  "lr": 0.001,
+  "sigma0": 0.05,
+  "nfes": [
+    2,
+    3,
+    5,
+    10
+  ],
+  "gamma_rel_grid": [
+    0.1,
+    0.3,
+    1.0,
+    3.0,
+    10.0
+  ],
+  "alpha_grid": [
+    -1000.0,
+    -100.0,
+    -10.0,
+    -1.0,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "seeds": 10,
+  "select_by": "rollout_mmd",
+  "select_seeds": 3,
+  "retrain": false,
+  "out": "timeseris_example/outputs",
+  "selected": {
+    "2": {
+      "gamma_bar": 0.00025000000000000006,
+      "alpha_2": 0.0
+    },
+    "3": {
+      "gamma_bar": 0.0007500000000000001,
+      "alpha_2": 0.0
+    },
+    "5": {
+      "gamma_bar": 0.00025000000000000006,
+      "alpha_2": -10.0
+    },
+    "10": {
+      "gamma_bar": 0.0007500000000000001,
+      "alpha_2": 0.0
+    }
+  }
+}

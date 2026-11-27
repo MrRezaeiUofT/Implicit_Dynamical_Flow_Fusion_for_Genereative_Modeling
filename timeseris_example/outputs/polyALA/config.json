@@ -1,0 +1,19 @@
+{
+  "data": "timeseris_example/data/polyALA_angles.npz",
+  "iters": 20000,
+  "batch": 256,
+  "lr": 0.001,
+  "sigma0": 0.1,
+  "nfes": [
+    3,
+    5,
+    10
+  ],
+  "gamma_rel": 1.0,
+  "alpha2": 0.05,
+  "num_traj": 5,
+  "seeds": 3,
+  "sweep": true,
+  "retrain": false,
+  "out": "timeseris_example/outputs/polyALA"
+}

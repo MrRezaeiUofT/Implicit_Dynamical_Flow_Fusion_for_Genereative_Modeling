@@ -1,0 +1,5 @@
+torch>=2.1
+numpy
+scipy
+matplotlib
+pot  # optional: minibatch-OT coupling (OT-IDFF) via torchcfm.optimal_transport

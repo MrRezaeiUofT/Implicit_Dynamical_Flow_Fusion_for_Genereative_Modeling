@@ -1,0 +1,67 @@
+{
+  "dataset": "8gaussians",
+  "iters": 60000,
+  "batch": 512,
+  "lr": 0.001,
+  "sigma0": 0.2,
+  "coupling": "independent",
+  "nfes": [
+    2,
+    3,
+    5,
+    10,
+    20
+  ],
+  "gamma_c_grid": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0
+  ],
+  "alpha_grid": [
+    -4.0,
+    -2.0,
+    -1.0,
+    -0.5,
+    -0.1,
+    0.1,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "n_eval": 3000,
+  "seeds": 5,
+  "retrain": false,
+  "out": "2D_examples/outputs",
+  "selected": {
+    "2": {
+      "gamma_bar": 0.25,
+      "alpha_2": 0.0,
+      "alpha_3": 0.0
+    },
+    "3": {
+      "gamma_bar": 2.6666666666666665,
+      "alpha_2": -0.5,
+      "alpha_3": -1.0
+    },
+    "5": {
+      "gamma_bar": 0.8,
+      "alpha_2": -1.0,
+      "alpha_3": -4.0
+    },
+    "10": {
+      "gamma_bar": 1.6,
+      "alpha_2": -0.5,
+      "alpha_3": -4.0
+    },
+    "20": {
+      "gamma_bar": 0.8,
+      "alpha_2": -1.0,
+      "alpha_3": -1.0
+    }
+  }
+}
