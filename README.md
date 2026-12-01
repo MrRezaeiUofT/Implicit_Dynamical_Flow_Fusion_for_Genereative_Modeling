@@ -173,14 +173,13 @@ trajectories. See `timeseris_example/outputs/lorenz/results.csv`.
 
 ## Citation
 
-```
-@misc{rezaei2025implicitdynamicalflowfusion,
-      title={Implicit Dynamical Flow Fusion (IDFF) for Generative Modeling},
-      author={Mohammad R. Rezaei and Milos R. Popovic and Milad Lankarany and Rahul G. Krishnan},
-      year={2025},
-      eprint={2409.14599},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2409.14599},
+```bibtex
+@article{rezaei2026implicit,
+  title   = {Implicit Dynamical Flow Fusion ({IDFF}) for Generative Modeling},
+  author  = {Rezaei, Mohammad R. and Popovic, Milos R. and Lankarany, Milad and Krishnan, Rahul G.},
+  journal = {Transactions on Machine Learning Research},
+  issn    = {2835-8856},
+  year    = {2026},
+  url     = {https://openreview.net/forum?id=RWnohJJKbq}
 }
 ```
