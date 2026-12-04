@@ -12,8 +12,8 @@
 network. Top: 8 Gaussians with deterministic CFM (blue), IDFF K=1 (red) and K=2 (purple); frames between
 sampler steps are interpolated for display. Middle: autoregressive rollouts over a 2000-step held-out
 Lorenz trajectory (grey: simulation). Bottom: an IDFF rollout of the polyalanine MD trajectory (the
-median-MAE one of 31) against the simulation; the 3-D backbone is rebuilt from the generated dihedral
-angles for display.</em></p>
+median-MAE one of 31) against the simulation. The model generates only the backbone dihedral angles;
+both molecules are rebuilt from their angles with ideal bond geometry, for display.</em></p>
 
 Reference implementation of **IDFF** (TMLR). IDFF trains one network with two heads, a denoiser
 $\hat{\mathbf x}_1(\mathbf x_t,t)$ and a score $\hat s_t(\mathbf x_t,t)$, and samples with a
