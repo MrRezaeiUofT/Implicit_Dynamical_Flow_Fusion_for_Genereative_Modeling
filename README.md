@@ -110,7 +110,22 @@ visible; the selected values are larger and mostly negative ($\alpha_2\in[-4,-0.
 
 ```bash
 python timeseris_example/MD_simulation.py --nfes 3 5 10 --sweep
+python scripts/make_gifs.py md          # renders assets/idff_md.gif from the trained model
 ```
+
+The data are the 46 backbone dihedral angles (23 $\phi/\psi$ pairs) of a 400 ps, 200-frame
+simulation of polyalanine at 300 K in vacuum. The chain starts fully extended and folds into a partly
+helical structure. One network with dual-time indexing (flow time $t$, frame $n$) is trained with the
+IDFF objective and sampled autoregressively, each frame starting from the previous generated frame.
+
+<p align="center">
+<img src="assets/idff_md.gif" alt="IDFF rollout of the polyALA MD trajectory: 3-D backbone, Ramachandran plot and helical fraction against the simulation" width="95%"/>
+</p>
+<p align="center"><em>A free IDFF K=1 rollout of the whole trajectory at 5 NFE per frame (red) against the
+simulation (grey/black): backbone, Ramachandran plot and the fraction of residues in the
+α-helical basin. The network generates only the dihedral angles; the 3-D backbone is rebuilt from them
+with ideal bond geometry, for display. The rollout shown is the one with the median MAE out of 31.
+Deterministic CFM rollouts from the same network are slightly closer still (table below).</em></p>
 
 Free autoregressive rollouts (5 trajectories x 3 seeds) compared with the simulated trajectory;
 MAE/RMSE use the wrapped angular difference (degrees).
