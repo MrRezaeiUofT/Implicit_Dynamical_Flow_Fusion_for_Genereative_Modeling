@@ -5,6 +5,10 @@
   </a>
 </p>
 
+<p align="center">
+<img src="assets/idff_overview.gif" alt="IDFF examples at 5 network evaluations per step: 8 Gaussians, Lorenz attractor rollouts and polyalanine folding" width="85%"/>
+</p>
+
 Reference implementation of **IDFF** (TMLR). IDFF trains one network with two heads, a denoiser
 $\hat{\mathbf x}_1(\mathbf x_t,t)$ and a score $\hat s_t(\mathbf x_t,t)$, and samples with a
 conditional-flow-matching (CFM) drift augmented by a score-Langevin term and a matched diffusion:
