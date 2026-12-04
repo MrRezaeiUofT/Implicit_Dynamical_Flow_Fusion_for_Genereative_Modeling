@@ -124,22 +124,11 @@ IDFF objective and sampled autoregressively, each frame starting from the previo
 <p align="center"><em>A free IDFF K=1 rollout of the whole trajectory at 5 NFE per frame (red) against the
 simulation (grey/black): backbone, Ramachandran plot and the fraction of residues in the
 α-helical basin. The network generates only the dihedral angles; the 3-D backbone is rebuilt from them
-with ideal bond geometry, for display. The rollout shown is the one with the median MAE out of 31.
-Deterministic CFM rollouts from the same network are slightly closer still (table below).</em></p>
+with ideal bond geometry, for display. The rollout shown is the one with the median MAE out of 31.</em></p>
 
-Free autoregressive rollouts (5 trajectories x 3 seeds) compared with the simulated trajectory;
-MAE/RMSE use the wrapped angular difference (degrees).
-
-| sampler | NFE=3 MAE / CC | NFE=5 MAE / CC | NFE=10 MAE / CC |
-|---|---|---|---|
-| CFM (det.) | 2.99 / 99.8% | 2.61 / 99.8% | 2.34 / 99.9% |
-| IDFF K=1 ($\gamma_{\rm rel}=1$) | 3.93 / 99.7% | 3.92 / 99.7% | 3.63 / 99.7% |
-| IDFF K=2 ($\gamma_{\rm rel}=1$, $\alpha_2=0.05$) | 3.93 / 99.7% | 3.92 / 99.7% | 3.63 / 99.7% |
-
-On this task the deterministic sampler is already very accurate, and adding the Langevin pair does
-not improve it at any amplitude in the sweep, nor does K = 2 for any $\alpha_2$ tried, positive or
-negative (`evaluation_results.csv`). This example has a single trajectory and no validation split, so
-its settings are fixed a priori rather than selected.
+The script writes MAE, RMSE (wrapped angular difference, degrees) and CC for each sampler to
+`timeseris_example/outputs/polyALA/evaluation_results.csv`. This example has a single trajectory and
+no validation split, so its settings are fixed a priori rather than selected.
 
 ### Lorenz attractor
 
