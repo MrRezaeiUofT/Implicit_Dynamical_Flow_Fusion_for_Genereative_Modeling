@@ -8,6 +8,12 @@
 <p align="center">
 <img src="assets/idff_overview.gif" alt="IDFF examples at 5 network evaluations per step: 8 Gaussians, Lorenz attractor rollouts and polyalanine folding" width="85%"/>
 </p>
+<p align="center"><em>The examples below at 5 network evaluations per step, each sampler sharing one trained
+network. Top: 8 Gaussians with deterministic CFM (blue), IDFF K=1 (red) and K=2 (purple); frames between
+sampler steps are interpolated for display. Middle: autoregressive rollouts over a 2000-step held-out
+Lorenz trajectory (grey: simulation). Bottom: an IDFF rollout of the polyalanine MD trajectory (the
+median-MAE one of 31) against the simulation; the 3-D backbone is rebuilt from the generated dihedral
+angles for display.</em></p>
 
 Reference implementation of **IDFF** (TMLR). IDFF trains one network with two heads, a denoiser
 $\hat{\mathbf x}_1(\mathbf x_t,t)$ and a score $\hat s_t(\mathbf x_t,t)$, and samples with a
@@ -90,13 +96,6 @@ Every compared sampler uses the **same trained network**, so differences come fr
 python 2D_examples/idff_2d.py --dataset checkerboard   # also: 8gaussians, moons; --coupling ot for OT-IDFF
 ```
 
-<p align="center">
-<img src="assets/idff_2d.gif" alt="CFM vs IDFF K=1 and K=2 sampling at NFE=5 on 8 Gaussians" width="90%"/>
-</p>
-<p align="center"><em>Sampling 8 Gaussians with 5 network evaluations from the same noise and the same trained
-network: deterministic CFM (blue), IDFF K=1 (red) and IDFF K=2 (purple), with the hyper-parameters selected
-on validation data. Frames between sampler steps are interpolated for display.</em></p>
-
 Hyper-parameters are selected per NFE budget on a separate validation sample: $\bar\gamma$ for K=1
 (from $c/\mathrm{NFE}$), then $\alpha_2$ for K=2 with the same $\bar\gamma$ ($\alpha_2=0$, i.e. K=1, is
 always a candidate). From the same trained network, IDFF K=1 reaches the target distribution in far
@@ -114,21 +113,12 @@ visible; the selected values are larger and mostly negative ($\alpha_2\in[-4,-0.
 
 ```bash
 python timeseris_example/MD_simulation.py --nfes 3 5 10 --sweep
-python scripts/make_gifs.py md          # renders assets/idff_md.gif from the trained model
 ```
 
 The data are the 46 backbone dihedral angles (23 $\phi/\psi$ pairs) of a 400 ps, 200-frame
 simulation of polyalanine at 300 K in vacuum. The chain starts fully extended and folds into a partly
 helical structure. One network with dual-time indexing (flow time $t$, frame $n$) is trained with the
 IDFF objective and sampled autoregressively, each frame starting from the previous generated frame.
-
-<p align="center">
-<img src="assets/idff_md.gif" alt="IDFF rollout of the polyALA MD trajectory: 3-D backbone, Ramachandran plot and helical fraction against the simulation" width="95%"/>
-</p>
-<p align="center"><em>A free IDFF K=1 rollout of the whole trajectory at 5 NFE per frame (red) against the
-simulation (grey/black): backbone, Ramachandran plot and the fraction of residues in the
-α-helical basin. The network generates only the dihedral angles; the 3-D backbone is rebuilt from them
-with ideal bond geometry, for display. The rollout shown is the one with the median MAE out of 31.</em></p>
 
 The script writes MAE, RMSE (wrapped angular difference, degrees) and CC for each sampler to
 `timeseris_example/outputs/polyALA/evaluation_results.csv`. This example has a single trajectory and
@@ -139,13 +129,6 @@ no validation split, so its settings are fixed a priori rather than selected.
 ```bash
 python timeseris_example/attractors.py --system lorenz
 ```
-
-<p align="center">
-<img src="assets/idff_lorenz.gif" alt="CFM, IDFF K=1 and IDFF K=2 rollouts on the Lorenz attractor" width="95%"/>
-</p>
-<p align="center"><em>Autoregressive rollouts over a whole 2000-step held-out Lorenz trajectory at 5 NFE per frame:
-CFM (blue), IDFF K=1 (red) and IDFF K=2 (purple), all from one trained network, the same first frame and the
-same noise, against the simulated trajectory (grey).</em></p>
 
 Held-out 2000-step trajectories, test metrics averaged over 10 sampling seeds; $\bar\gamma$ and
 $\alpha_2$ are chosen per budget on validation trajectories by how well long rollouts reproduce the
